@@ -1,9 +1,8 @@
-
 #include <iostream>
 #include <string>
 using namespace std;
 
-void printProfile(string name, string city, int age) {
+void printProfile(const string& name, const string& city, int age) {
     cout << "\n Profile \n";
     cout << "Name: " << name << endl;
     cout << "City: " << city << endl;
@@ -34,7 +33,10 @@ int main() {
     }
 
     cout << "Enter your age: ";
-    cin >> age;
+    if (!(cin >> age)) {
+        cout << "Error: age must be a number!\n";
+        return 1;
+    }
 
     if (age < 1 || age > 120) {
         cout << "Invalid age!" << endl;
@@ -48,4 +50,3 @@ int main() {
 
     return 0;
 }
-
