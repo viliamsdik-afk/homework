@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -8,11 +7,32 @@ struct Student {
     float grade;
 };
 
+float calculateAverage(struct Student *students, int N) {
+    float sum = 0;
+
+    for (int i = 0; i < N; i++) {
+        sum = sum + students[i].grade;
+    }
+
+    return sum / N;
+}
+
+struct Student* findBestStudent(struct Student *students, int N) {
+    struct Student *best = &students[0];
+
+    for (int i = 0; i < N; i++) {
+        if (students[i].grade > best->grade) {
+            best = &students[i];
+        }
+    }
+
+    return best;
+}
+
 int main() {
     int number = 7;
     int N = 3 + (number % 3);
     int i;
-    float sum = 0;
     float average;
     struct Student *students;
     struct Student *best;
@@ -35,17 +55,8 @@ int main() {
         scanf("%f", &students[i].grade);
     }
 
-    best = &students[0];
-
-    for (i = 0; i < N; i++) {
-        sum = sum + students[i].grade;
-
-        if (students[i].grade > best->grade) {
-            best = &students[i];
-        }
-    }
-
-    average = sum / N;
+    average = calculateAverage(students, N);
+    best = findBestStudent(students, N);
 
     printf("\nStudents:\n");
 
